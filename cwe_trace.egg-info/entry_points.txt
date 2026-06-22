@@ -1,0 +1,2 @@
+[console_scripts]
+cwe-trace = cwe_trace.cli:main

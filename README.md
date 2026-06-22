@@ -43,7 +43,7 @@ cwe-trace/
 │   └── auditor/
 │       └── contamination.py  # ContaminationAuditor
 ├── tests/
-│   && test_cwe_trace.py      # 20 tests
+│   └── test_cwe_trace.py      # 20 tests
 ├── README.md
 ├── pyproject.toml
 └── LICENSE
