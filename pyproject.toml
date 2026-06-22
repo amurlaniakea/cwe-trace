@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "cwe-trace"
+version = "0.1.0"
+description = "Diagnostic Framework for LLM Vulnerability Detection"
+readme = "README.md"
+license = {text = "AGPL-3.0"}
+authors = [
+    {name = "Pedro Sordo Martínez", email = "amurlaniakea@gmail.com"},
+]
+requires-python = ">=3.10"
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: GNU Affero General Public License v3",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.scripts]
+cwe-trace = "cwe_trace.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["cwe_trace*"]

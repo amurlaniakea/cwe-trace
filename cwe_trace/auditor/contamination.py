@@ -170,8 +170,8 @@ class ContaminationAuditor:
             f"| Metric | Count | Rate |",
             f"|--------|-------|------|",
             f"| No memorization signal | {report.samples_with_no_signal} | {report.no_signal_rate*100:.1f}% |",
-            f"| CWE misclassification | {report.samples_with_misclassification} | {report.samples_with_misclassification/report.contaminated_samples*100:.1f}% |",
-            f"| Distribution shift | {report.samples_with_distribution_shift} | {report.samples_with_distribution_shift/report.contaminated_samples*100:.1f}% |",
+            f"| CWE misclassification | {report.samples_with_misclassification} | {report.samples_with_misclassification / report.contaminated_samples * 100:.1f}% |" if report.contaminated_samples > 0 else f"| CWE misclassification | {report.samples_with_misclassification} | N/A |",
+            f"| Distribution shift | {report.samples_with_distribution_shift} | {report.samples_with_distribution_shift / report.contaminated_samples * 100:.1f}% |" if report.contaminated_samples > 0 else f"| Distribution shift | {report.samples_with_distribution_shift} | N/A |",
             "",
         ]
 

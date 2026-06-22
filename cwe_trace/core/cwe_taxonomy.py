@@ -194,23 +194,7 @@ CWE_TAXONOMY: dict[str, CWENode] = {
     "CWE-1351": CWENode("CWE-1351", "Improper Handling of Hardware Behavior in Exceptionally Cold Environments", "CWE-1000", 1),
     "CWE-1352": CWENode("CWE-1352", "Improper Handling of Hardware Behavior in Exceptionally Hot Environments", "CWE-1000", 1),
     "CWE-1353": CWENode("CWE-1353", "Improper Handling of Hardware Reverse Engineering Using Integrated Circuit", "CWE-1000", 1),
-    "CWE-1354": CWENode("CWE-1354", "Improper Handling of Hardware Reverse Engineering Using Integrated Circuit", "CWE-1000", 1),
-    "CWE-1355": CWENode("CWE-1355", "Improper Handling of Hardware Reverse Engineering Using Integrated Circuit", "CWE-1000", 1),
-    "CWE-1356": CWENode("CWE-1356", "Improper Handling of Hardware Reverse Engineering Using Integrated Circuit", "CWE-1000", 1),
-    "CWE-1357": CWENode("CWE-1357", "Improper Handling of Hardware Reverse Engineering Using Integrated Circuit", "CWE-1000", 1),
     "CWE-1380": CWENode("CWE-1380", "Improper Handling of Physical or Environmental Conditions", "CWE-1000", 1),
-    "CWE-1381": CWENode("CWE-1381", "Improper Handling of Hardware Reverse Engineering Using Integrated Circuit", "CWE-1000", 1),
-    "CWE-1382": CWENode("CWE-1382", "Improper Handling of Hardware Reverse Engineering Using Integrated Circuit", "CWE-1000", 1),
-    "CWE-1383": CWENode("CWE-1383", "Improper Handling of Hardware Reverse Engineering Using Integrated Circuit", "CWE-1000", 1),
-    "CWE-1384": CWENode("CWE-1384", "Improper Handling of Hardware Reverse Engineering Using Integrated Circuit", "CWE-1000", 1),
-    "CWE-1385": CWENode("CWE-1385", "Improper Handling of Hardware Reverse Engineering Using Integrated Circuit", "CWE-1000", 1),
-    "CWE-1386": CWENode("CWE-1386", "Improper Handling of Hardware Reverse Engineering Using Integrated Circuit", "CWE-1000", 1),
-    "CWE-1387": CWENode("CWE-1387", "Improper Handling of Hardware Reverse Engineering Using Integrated Circuit", "CWE-1000", 1),
-    "CWE-1388": CWENode("CWE-1388", "Improper Handling of Hardware Reverse Engineering Using Integrated Circuit", "CWE-1000", 1),
-    "CWE-1389": CWENode("CWE-1389", "Improper Handling of Hardware Reverse Engineering Using Integrated Circuit", "CWE-1000", 1),
-    "CWE-1390": CWENode("CWE-1390", "Improper Handling of Hardware Reverse Engineering Using Integrated Circuit", "CWE-1000", 1),
-    "CWE-1391": CWENode("CWE-1391", "Improper Handling of Hardware Reverse Engineering Using Integrated Circuit", "CWE-1000", 1),
-    "CWE-1392": CWENode("CWE-1392", "Improper Handling of Hardware Reverse Engineering Using Integrated Circuit", "CWE-1000", 1),
 }
 
 

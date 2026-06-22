@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 
 from .core.cwe_taxonomy import CWETaxonomy
+from .core.models import Severity
 from .core.models import EvaluationMode, SplitType, VulnerabilitySample
 from .evaluator import CWETraceEvaluator
 from .auditor.contamination import ContaminationAuditor
@@ -86,7 +87,7 @@ def _cmd_evaluate(args, taxonomy):
             sample_id=item["sample_id"],
             cve_id=item.get("cve_id", ""),
             cwe_id=item.get("cwe_id", "CWE-119"),
-            severity=item.get("severity", "high"),
+            severity=Severity(item.get("severity", "high")),
             language=item.get("language", "C"),
             split=SplitType(item.get("split", "historical")),
             vulnerable_code=item.get("vulnerable_code", ""),
@@ -117,7 +118,7 @@ def _cmd_audit(args):
             sample_id=item["sample_id"],
             cve_id=item.get("cve_id", ""),
             cwe_id=item.get("cwe_id", "CWE-119"),
-            severity=item.get("severity", "high"),
+            severity=Severity(item.get("severity", "high")),
             language=item.get("language", "C"),
             split=SplitType(item.get("split", "historical")),
             vulnerable_code=item.get("vulnerable_code", ""),

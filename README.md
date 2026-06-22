@@ -1,6 +1,6 @@
 # CWE-Trace
 
-**Diagnostic Framework for LLM Vulnerability Detection Reasoning**
+**Diagnostic Framework for LLM Vulnerability Detection**
 
 Evaluates whether LLMs genuinely reason about security vulnerabilities or merely
 pattern-match on contaminated data. Based on the paper
@@ -29,22 +29,24 @@ CWE-Trace provides a diagnostic framework with:
 ## Architecture
 
 ```
-cwe_trace/
-├── core/
-│   ├── dataset.py       # Dataset builder with temporal split
-│   ├── models.py        # Data models (Sample, CWE, EvaluationResult)
-│   └── cwe_taxonomy.py  # CWE hierarchy (CWE-1000)
-├── metrics/
-│   ├── dfi.py           # Directional Failure Index
-│   └── hdd.py           # Hierarchical Distance and Direction
-├── evaluator/
-│   ├── detector.py      # Non-targeted & targeted detection
-│   ├── classifier.py    # CWE classification
-│   └── report.py        # Evaluation report generator
-├── auditor/
-│   ├── contamination.py # Contamination detection
-│   └── quality.py       # Data quality audit
-└── cli.py               # CLI interface
+cwe-trace/
+├── cwe_trace/
+│   ├── __init__.py           # Main exports
+│   ├── cli.py                # CLI (evaluate, audit, taxonomy)
+│   ├── core/
+│   │   ├── models.py         # Data models (Sample, Evaluation, ContaminationReport)
+│   │   └── cwe_taxonomy.py   # 130+ CWE nodes with hierarchy (CWE-1000)
+│   ├── metrics/
+│   │   └── __init__.py       # DFI + HDD metrics
+│   ├── evaluator/
+│   │   └── __init__.py       # CWETraceEvaluator
+│   └── auditor/
+│       └── contamination.py  # ContaminationAuditor
+├── tests/
+│   && test_cwe_trace.py      # 20 tests
+├── README.md
+├── pyproject.toml
+└── LICENSE
 ```
 
 ## Key Metrics
@@ -73,14 +75,24 @@ source venv/bin/activate
 pip install -e .
 
 # Run evaluation
-python3 -m cwe-trace evaluate --model gpt-4 --dataset samples.json
+cwe-trace evaluate --dataset samples.json --predictions predictions.json
 
 # Run contamination audit
-python3 -m cwe-trace audit --dataset samples.json
+cwe-trace audit --dataset samples.json
 
-# Generate report
-python3 -m cwe-trace report --results results.json --output report.md
+# Query CWE taxonomy
+cwe-trace taxonomy --cwe CWE-416
+cwe-trace taxonomy --distance CWE-416 CWE-404
+cwe-trace taxonomy --direction CWE-416 CWE-404
 ```
+
+## CLI Commands
+
+| Command | Description |
+|---------|-------------|
+| `evaluate` | Evaluate a model on a dataset |
+| `audit` | Audit dataset for contamination |
+| `taxonomy` | Query CWE taxonomy (lookup, distance, direction) |
 
 ## Paper Results (Baseline)
 

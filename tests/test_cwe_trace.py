@@ -176,6 +176,49 @@ class TestContaminationAuditor:
         # Short code should be flagged as no signal
         assert report.samples_with_no_signal >= 1
 
+    def test_generate_report_no_contaminated(self):
+        """Bug fix: generate_report should not crash with zero contaminated samples."""
+        samples = [
+            VulnerabilitySample(
+                sample_id="s1", cve_id="CVE-2024-0001", cwe_id="CWE-416",
+                severity=Severity.HIGH, language="C", split=SplitType.LEAKAGE_FREE,
+                vulnerable_code="void func() { free(ptr); }",
+                patched_code="void func() { }",
+                file_path="kernel/test.c", function_name="test_func",
+                is_contaminated=False,
+            ),
+        ]
+        auditor = ContaminationAuditor(samples)
+        # This should NOT raise ZeroDivisionError
+        report = auditor.generate_report()
+        assert "Contamination Audit Report" in report
+        assert "0.0%" in report
+
+    def test_generate_report_with_contaminated(self):
+        """generate_report should work correctly with contaminated samples."""
+        samples = [
+            VulnerabilitySample(
+                sample_id="s1", cve_id="CVE-2024-0001", cwe_id="CWE-416",
+                severity=Severity.HIGH, language="C", split=SplitType.HISTORICAL,
+                vulnerable_code="void func() { free(ptr); }",
+                patched_code="void func() { }",
+                file_path="kernel/test.c", function_name="test_func",
+                is_contaminated=True,
+            ),
+            VulnerabilitySample(
+                sample_id="s2", cve_id="CVE-2024-0002", cwe_id="CWE-120",
+                severity=Severity.HIGH, language="C", split=SplitType.LEAKAGE_FREE,
+                vulnerable_code="char buf[10]; strcpy(buf, input);",
+                patched_code="char buf[10]; strncpy(buf, input, sizeof(buf)-1);",
+                file_path="kernel/test2.c", function_name="test_func2",
+                is_contaminated=False,
+            ),
+        ]
+        auditor = ContaminationAuditor(samples)
+        report = auditor.generate_report()
+        assert "Contamination Audit Report" in report
+        assert "50.0%" in report  # 1 of 2 contaminated
+
 
 class TestCWETraceEvaluator:
     def test_evaluate_dataset(self):
